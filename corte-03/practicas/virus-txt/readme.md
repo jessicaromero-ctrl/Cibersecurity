@@ -1,6 +1,6 @@
 # Práctica: Prueba EICAR (Software malicioso)
 
-**Materia:** Ciberseguridad (Corte 02)
+**Materia:** Ciberseguridad (Corte 03)
 **Tema:** Software malicioso, detección por firmas y verificación de antivirus
 **Sistema operativo de trabajo:** macOS (equipo MacBook Air, Terminal con zsh)
 **Autor:** Jessica Melani Romero Lora (Mel)
@@ -46,9 +46,9 @@ Comprobar el funcionamiento de la protección antimalware de un equipo mediante 
 ## 4. Estructura del repositorio
 
 ```
-corte-02/
+corte-03/
 └── practicas/
-    └── eicar-prueba-antivirus/
+    └── virus-txt/
         ├── readme.md          # Documento principal (este archivo)
         ├── glosario.md        # Definiciones de términos
         ├── conceptos.md       # Marco conceptual de EICAR, firmas y hashes
