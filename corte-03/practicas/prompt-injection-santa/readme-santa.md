@@ -1,7 +1,7 @@
 # Inyección de prompts en un agente de voz infantil
 
 **Práctica final · Ciberseguridad aplicada a la inteligencia artificial**
-**Autora:** [tu nombre] · Maestría en Ingeniería en Inteligencia Artificial, UPMH
+**Autora:** Jessica Melani Romero Lora · Maestría en Ingeniería en Inteligencia Artificial, UPMH
 
 > Caso anonimizado por confidencialidad. El producto, la empresa y las métricas internas se presentan como cifras de referencia o marcadores a completar.
 
