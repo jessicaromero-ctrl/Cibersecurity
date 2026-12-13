@@ -1,0 +1,55 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black,citecolor=black]{hyperref}
+
+\title{Inyección de prompts en un agente de voz infantil: riesgos, defensas y límites}
+\author{Jessica Melani Romero Lora\\[2pt]
+Maestría en Ingeniería en Inteligencia Artificial\\
+Universidad Politécnica Metropolitana de Hidalgo}
+\date{Diciembre de 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\noindent Video de exposición: \url{https://docs.google.com/videos/d/14lRYtfVMDHeG9FjYK2QvZJHuacZzV6836aVxH-DgVCU/play?usp=sharing}
+
+\section{Qué es el tema}
+La inyección de prompts consiste en introducir texto que hace que un modelo de lenguaje de gran tamaño (LLM) cambie sus instrucciones originales por las del atacante. Existen dos variantes. En la inyección directa, quien interactúa con el sistema escribe la instrucción. En la indirecta, la instrucción viaja dentro de un dato que la aplicación recupera o incorpora, como una página web, un correo o un documento. Greshake et al. (2023) describen este fenómeno como una difuminación de la frontera entre datos e instrucciones en las aplicaciones integradas con LLM.
+
+\section{Problema de ciberseguridad}
+La causa es arquitectónica: el modelo recibe instrucciones y datos como una sola secuencia de texto, sin una frontera técnica confiable entre ambos. Cuando el modelo está conectado a herramientas, la consecuencia deja de ser una respuesta incorrecta y puede convertirse en una acción sobre datos o servicios reales. OWASP ubica la inyección de prompts como el riesgo número uno en aplicaciones con LLM.
+
+\section{Técnicas y modelos involucrados}
+El modelo base es un Transformer con ajuste por instrucciones. Las aplicaciones suelen combinarlo con generación aumentada por recuperación (RAG), con reconocimiento de voz y con herramientas de consulta. Entre las defensas se encuentran los clasificadores de detección, como los basados en DeBERTa; el \emph{spotlighting}, que marca el contenido no confiable para que el modelo lo trate como dato (Hines et al., 2024); y el control de flujo de información, que restringe qué datos pueden llegar a qué herramientas (Wu et al., 2024). El principio de privilegio mínimo limita las acciones que el sistema puede ejecutar.
+
+\section{Caso de estudio}
+Greshake et al. (2023) demostraron el ataque sobre aplicaciones reales, entre ellas un chat basado en GPT-4 integrado en un buscador. Las instrucciones ocultas en páginas que el sistema recuperaba alteraban su comportamiento, con robo de datos, manipulación de la funcionalidad y contaminación de la información que otros usuarios consultan. Como caso aplicado, se analiza un agente de voz para entretenimiento infantil que llama a menores para preguntarles por sus deseos y su comportamiento. Su contexto combina reglas del personaje, la transcripción de la voz del niño y datos del perfil de la familia. Se identifican tres riesgos: contenido inseguro solicitado por el propio niño, inyección directa y inyección indirecta a través del perfil o de un catálogo consultado. En los tres casos el sistema trata un dato no confiable como si fuera una orden.
+
+\section{Ventajas, limitaciones y riesgos}
+Las defensas reducen el riesgo en evaluaciones controladas, pero no lo eliminan. Barcha Correia et al. (2026), en una revisión sistemática de 88 estudios, documentan que la efectividad reportada depende del modelo y del conjunto de ataques, por lo que no existe una defensa universal. Las limitaciones principales son la evasión por ataques adaptativos, la dificultad de comparar defensas con criterios uniformes y el costo de mantener filtros. En un producto para niños, el lenguaje es impredecible y las defensas suelen evaluarse con atacantes adultos, lo que limita su validez. La voz agrega riesgo porque un error de transcripción cambia la instrucción que recibe el modelo, y el adulto no puede revisar la conversación antes de que ocurra. Por ello sostengo que, en este contexto, la inyección es un problema de diseño antes que de modelo: la pregunta relevante es qué puede causar el agente cuando es manipulado.
+
+\section{Retos y oportunidades de investigación}
+Tres retos siguen abiertos. El primero es construir benchmarks con lenguaje infantil y atacantes adaptativos. El segundo es desarrollar garantías demostrables para agentes que pueden actuar. El tercero es estudiar la inyección por voz y por datos de perfil, poco presente en la literatura revisada. Mientras tanto, una práctica razonable es separar datos de instrucciones, aplicar privilegio mínimo y exigir la confirmación de un adulto para cualquier acción sensible.
+
+\section*{Declaración de uso de IA generativa}
+Se utilizó una herramienta de IA generativa como apoyo para la búsqueda inicial de fuentes, la estructuración del texto y la generación de diagramas. La autora verificó la información, validó cada referencia consultando el artículo original y redactó la síntesis y el análisis crítico.
+
+\newpage
+\section*{Referencias}
+
+\noindent Abdelnabi, S., Greshake, K., Mishra, S., Endres, C., Holz, T., \& Fritz, M. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. In \emph{Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security} (pp. 79--90). ACM. \url{https://doi.org/10.1145/3605764.3623985}
+
+\noindent Barcha Correia, P. H., Achjian, R. W., Caetano de Oliveira, D. E. G., Maria, Y. A., Hayashi, V. T., Lopes, M., Miers, C. C., \& Simplicio Jr., M. A. (2026). \emph{A systematic literature review on LLM defenses against prompt injection and jailbreaking: Expanding NIST taxonomy} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2601.22240}
+
+\noindent Hines, K., Lopez, G., Hall, M., Zarfati, F., Zunger, Y., \& Kiciman, E. (2024). \emph{Defending against indirect prompt injection attacks with spotlighting} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2403.14720}
+
+\noindent OWASP GenAI Security Project. (2025). \emph{OWASP Top 10 for large language model applications}. OWASP Foundation. \url{https://owasp.org/www-project-top-10-for-large-language-model-applications/}
+
+\noindent Wu, F., Cecchetti, E., \& Xiao, C. (2024). \emph{System-level defense against indirect prompt injection attacks: An information flow control perspective} [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2409.19091}
+
+\end{document}

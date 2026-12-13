@@ -5,6 +5,8 @@
 
 > Caso anonimizado por confidencialidad. El producto, la empresa y las métricas internas se presentan como cifras de referencia o marcadores a completar.
 
+> Video de exposición: https://docs.google.com/videos/d/14lRYtfVMDHeG9FjYK2QvZJHuacZzV6836aVxH-DgVCU/play?usp=sharing
+
 ---
 
 ## 1. Objetivo
