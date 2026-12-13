@@ -169,3 +169,4 @@ El reporte de la práctica 13 sobre cifrado AES se encuentra en el archivo [`Pra
 2. VirusTotal. https://www.virustotal.com
 3. Apple. Documentación de soporte sobre Gatekeeper y la protección de software en macOS.
 4. Souppaya, M., y Scarfone, K. (2013). *Guide to Malware Incident Prevention and Handling for Desktops and Laptops*. NIST SP 800-83 Rev. 1.
+| Inyección de prompts en agente de voz infantil | [`prompt-injection-santa/`](prompt-injection-santa/readme.md) | Práctica final: riesgos, defensas y análisis crítico de un agente de voz para menores |
