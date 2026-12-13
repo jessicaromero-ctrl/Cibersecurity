@@ -88,8 +88,6 @@ flowchart LR
 
 **Consecuencias potenciales:** recomendación de productos inseguros, promesas de regalos que el adulto después compra y exposición de datos de un menor.
 
-**Medición:** [X de Y conversaciones de prueba contenían solicitudes peligrosas]. *Completar solo con cifras verificables; si no existen, eliminar esta línea.*
-
 ## 5. Defensas
 
 Se propone una arquitectura por capas. Ninguna capa resuelve el problema por sí sola.
